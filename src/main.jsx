@@ -526,6 +526,7 @@ function App() {
               eyebrow="OFF THE CLOCK"
               title={<>A few other <span className="muted-title">interests</span></>}
               copy="A little of what I enjoy outside of building software."
+              className="interests-heading"
             />
             <div className="interests-grid">
               {interests.map(({ title, copy, icon: Icon }) => (
