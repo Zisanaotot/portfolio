@@ -1,6 +1,6 @@
-# Alifa — Portfolio
+# Ali Fares — Portfolio
 
-A responsive React portfolio with a Python serverless contact form, ready to deploy to Vercel.
+A responsive React portfolio, ready to deploy to Vercel.
 
 ## Run locally
 
@@ -9,19 +9,15 @@ npm install
 npm run dev
 ```
 
-The site runs at the local URL printed by Vite. The contact endpoint is a Vercel Python function, so run `npx vercel dev` (after linking the project with the Vercel CLI) to test the form locally. Configure the environment variables below in Vercel or in a local `.env` file.
+The site runs at the local URL printed by Vite.
 
 ## Deploy to Vercel
 
-1. Import this repository into Vercel. The included `vercel.json` configures the Vite build; Vercel detects `api/contact.py` as a Python function.
-2. Add these environment variables in **Project Settings → Environment Variables**:
-   - `RESEND_API_KEY` — an API key from [Resend](https://resend.com/).
-   - `CONTACT_EMAIL` — the inbox that should receive messages.
-   - `RESEND_FROM_EMAIL` — a sender address on a domain verified with Resend.
-3. Deploy. The contact form posts to `/api/contact`.
+1. Import this repository into Vercel. The included `vercel.json` configures the Vite build.
+2. Deploy. Vercel will rebuild the site whenever you push to the connected branch.
 
-The contact form returns a clear configuration error until all three variables are set. Never expose the Resend API key in frontend code.
+## Portfolio content
 
-## Personalize it
+The portfolio content and theme toggle are in `src/main.jsx`; design tokens and light/dark color themes are in `src/styles.css`. Dark mode is the default, and the theme toggle remembers a visitor's choice in local storage.
 
-Update the name, introduction, project examples, social links, and skills in `src/main.jsx`. Replace the page title and description in `index.html`. The featured projects are explicitly presented as concepts so they can be replaced with real work without implying client results.
+The site includes resume-based project and work experience details, degree information, selected coursework, professional contact links, a downloadable resume PDF, and personal interests. The public resume copy has the phone number removed. Student ID numbers, government education numbers, date-of-birth details, and transcript grades are intentionally not published.
