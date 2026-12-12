@@ -40,11 +40,4 @@ I enjoy turning complex problems into useful software, from automation and data 
 - [GitHub](https://github.com/Zisanaotot)
 - [Resume](public/ali-fares-resume.pdf)
 
-## Run Locally
-
-```bash
-npm install
-npm run dev
-```
-
 ### Thank you for visiting my portfolio!
