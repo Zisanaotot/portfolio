@@ -179,7 +179,7 @@ function PortfolioPlay() {
               <span className="goal-score">LIVERPOOL 4 — 0 MAN UNITED</span>
               <strong>GOAL!</strong>
               <span className="goal-stat">12+ HOURS BACK EACH MONTH</span>
-              <a href="#work">See what I’ve built <ArrowUpRight size={14} /></a>
+              <a href="#projects">See what I’ve built <ArrowUpRight size={14} /></a>
             </div>
           )}
         </div>
@@ -269,9 +269,9 @@ function App() {
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
         <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
-          <a href="#work" onClick={closeMenu}>Work</a>
           <a href="#experience" onClick={closeMenu}>Experience</a>
-          <a href="#home" onClick={closeMenu}>Profile</a>
+          <a href="#projects" onClick={closeMenu}>Projects</a>
+          <a href="#toolkit" onClick={closeMenu}>Skills</a>
           <a href="#interests" onClick={closeMenu}>Interests</a>
           <ThemeToggle theme={theme} onToggle={() => setTheme(theme === "dark" ? "light" : "dark")} />
         </nav>
@@ -309,7 +309,7 @@ function App() {
               </div>
             </div>
             <div className="hero-actions">
-              <a className="button button-accent" href="#work">Explore my work <ArrowDownRight size={17} /></a>
+              <a className="button button-accent" href="#experience">View my experience <ArrowDownRight size={17} /></a>
               <a className="text-link" href="/ali-fares-resume.pdf" download="Ali-Fares-Resume.pdf">
                 Resume <FileDown size={15} />
               </a>
@@ -321,7 +321,37 @@ function App() {
           <PortfolioPlay />
         </section>
 
-        <section className="work-section section-wrap" id="work">
+
+
+        <section className="experience-section" id="experience">
+          <div className="section-wrap">
+            <SectionHeading
+              eyebrow="WHERE I’VE MADE AN IMPACT"
+              title={<>Experience <span className="muted-title">& research</span></>}
+              copy="Building useful tools across industry and university research."
+              className="experience-heading"
+            />
+            <div className="experience-list">
+              {experience.map((job) => (
+                <article className="experience-card" key={job.company}>
+                  <div className="experience-meta">
+                    <span className="experience-period">{job.period}</span>
+                    <span className="experience-location">{job.location}</span>
+                  </div>
+                  <div className="experience-content">
+                    <h3>{job.role}</h3>
+                    <p className="experience-company">{job.company}</p>
+                    <ul>
+                      {job.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                    </ul>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="work-section section-wrap" id="projects">
           <SectionHeading
             eyebrow="SELECTED PROJECTS"
             title={<>Built with <span className="muted-title">purpose</span></>}
@@ -441,33 +471,6 @@ function App() {
           </article>
         </section>
 
-        <section className="experience-section" id="experience">
-          <div className="section-wrap">
-            <SectionHeading
-              eyebrow="WHERE I’VE MADE AN IMPACT"
-              title={<>Experience <span className="muted-title">& research</span></>}
-              copy="Building useful tools across industry and university research."
-              className="experience-heading"
-            />
-            <div className="experience-list">
-              {experience.map((job) => (
-                <article className="experience-card" key={job.company}>
-                  <div className="experience-meta">
-                    <span className="experience-period">{job.period}</span>
-                    <span className="experience-location">{job.location}</span>
-                  </div>
-                  <div className="experience-content">
-                    <h3>{job.role}</h3>
-                    <p className="experience-company">{job.company}</p>
-                    <ul>
-                      {job.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
-                    </ul>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
 
         <section className="toolkit-section section-wrap" id="toolkit">
           <SectionHeading
