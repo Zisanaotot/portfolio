@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  ArrowDown,
   ArrowDownRight,
   ArrowUpRight,
   Dumbbell,
@@ -272,7 +271,7 @@ function App() {
         <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
           <a href="#work" onClick={closeMenu}>Work</a>
           <a href="#experience" onClick={closeMenu}>Experience</a>
-          <a href="#about" onClick={closeMenu}>About</a>
+          <a href="#home" onClick={closeMenu}>Profile</a>
           <a href="#interests" onClick={closeMenu}>Interests</a>
           <ThemeToggle theme={theme} onToggle={() => setTheme(theme === "dark" ? "light" : "dark")} />
         </nav>
@@ -281,22 +280,45 @@ function App() {
       <main>
         <section className="hero section-wrap" id="home">
           <div className="hero-copy">
-            <p className="eyebrow hero-eyebrow"><span className="status-dot" /> SOFTWARE DEVELOPER CO-OP · TORONTO</p>
-            <h1>Turning real-world<br />problems into<br />useful software<span className="accent-dot">.</span></h1>
+            <div className="profile-heading">
+              <img
+                className="hero-portrait"
+                src="/ali-fares-profile.png"
+                alt="Ali Fares"
+                width="112"
+                height="112"
+              />
+              <div>
+                <p className="eyebrow hero-eyebrow"><span className="status-dot" /> SOFTWARE DEVELOPER CO-OP · TORONTO</p>
+                <h1>Ali Fares<span className="accent-dot">.</span></h1>
+              </div>
+            </div>
             <p className="hero-description">
-              I’m Ali Fares, a Software Developer co-op at Ontario Power Generation
-              and Software Engineering student at Toronto Metropolitan University. I build
-              practical software for people, teams, and the work they do.
+              Software Engineering student and developer at Ontario Power Generation,
+              building practical tools for employees and operational teams.
             </p>
+            <div className="hero-education">
+              <p>
+                <strong>Toronto Metropolitan University</strong>
+                <span>Bachelor of Engineering · Software Engineering</span>
+                <span>Expected April 2028</span>
+              </p>
+              <div>
+                <span className="coursework-label">SELECTED COURSEWORK</span>
+                <p>Advanced Algorithms · Database Systems · Operating Systems · Software Design &amp; Architecture · Computer Organization</p>
+              </div>
+            </div>
             <div className="hero-actions">
               <a className="button button-accent" href="#work">Explore my work <ArrowDownRight size={17} /></a>
+              <a className="text-link" href="/ali-fares-resume.pdf" download="Ali-Fares-Resume.pdf">
+                Resume <FileDown size={15} />
+              </a>
             </div>
             <div className="hero-facts">
               <span>TORONTO, CANADA</span><i /><span>SOFTWARE ENGINEERING · TMU</span>
             </div>
           </div>
           <PortfolioPlay />
-          <a className="scroll-cue" href="#work"><ArrowDown size={15} /> SCROLL TO EXPLORE</a>
         </section>
 
         <section className="work-section section-wrap" id="work">
@@ -443,58 +465,6 @@ function App() {
                   </div>
                 </article>
               ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="about-section" id="about">
-          <div className="section-wrap about-inner">
-            <div className="about-label">
-              <p className="eyebrow">ABOUT ALI</p>
-              <img
-                className="about-portrait"
-                src="/ali-fares-profile.png"
-                alt="Ali Fares"
-                width="160"
-                height="160"
-              />
-            </div>
-            <div className="about-copy">
-              <h2>Engineering with<br />a focus on <span>people.</span></h2>
-              <p>
-                I’m pursuing a Bachelor of Engineering in Software Engineering at
-                Toronto Metropolitan University, with an expected graduation in 2028.
-                I enjoy taking a problem from the first question through to a working
-                product.
-              </p>
-              <p>
-                At OPG, I work on tools that help employees and operational teams.
-                In research, I built software for biomedical sensors and a shared
-                equipment inventory. Those experiences taught me to value reliable
-                systems, clear interfaces, and the people using them.
-              </p>
-              <div className="profile-links" aria-label="Contact and professional profile">
-                <a href="/ali-fares-resume.pdf" download="Ali-Fares-Resume.pdf">
-                  <FileDown size={17} /> <span>Download resume (PDF)</span> <ArrowUpRight size={14} />
-                </a>
-                <a href="mailto:fares8941@gmail.com">
-                  <Mail size={17} /> <span>fares8941@gmail.com</span> <ArrowUpRight size={14} />
-                </a>
-                <a href="https://www.linkedin.com/in/ali-fares8941" target="_blank" rel="noreferrer">
-                  <Linkedin size={17} /> <span>LinkedIn profile</span> <ArrowUpRight size={14} />
-                </a>
-              </div>
-            </div>
-            <div className="education-aside">
-              <div className="aside-rule" />
-              <p className="eyebrow">EDUCATION</p>
-              <h3>Toronto Metropolitan University</h3>
-              <p className="degree">Bachelor of Engineering<br />Software Engineering</p>
-              <p className="graduation">EXPECTED APRIL 2028</p>
-              <div className="coursework">
-                <span>SELECTED COURSEWORK</span>
-                <p>Advanced Algorithms · Database Systems · Operating Systems · Software Design &amp; Architecture · Computer Organization</p>
-              </div>
             </div>
           </div>
         </section>
