@@ -313,6 +313,12 @@ function App() {
               <a className="text-link" href="/ali-fares-resume.pdf" download="Ali-Fares-Resume.pdf">
                 Resume <FileDown size={15} />
               </a>
+              <a className="text-link" href="https://www.linkedin.com/in/ali-fares8941" target="_blank" rel="noreferrer">
+                LinkedIn <Linkedin size={15} />
+              </a>
+              <a className="text-link" href="https://github.com/Zisanaotot" target="_blank" rel="noreferrer">
+                GitHub <Github size={15} />
+              </a>
             </div>
             <div className="hero-facts">
               <span>TORONTO, CANADA</span><i /><span>SOFTWARE ENGINEERING · TMU</span>
