@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Analytics } from "@vercel/analytics/next";
+import { Analytics } from "@vercel/analytics/react";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -256,7 +256,6 @@ function App() {
   return (
     <div className="site-shell">
       <header className="site-header">
-      <Analytics />
         <a className="brand" href="#home" onClick={closeMenu} aria-label="Ali Fares, home">
           <span className="brand-mark">AF</span>
           <span>Ali Fares<span className="accent-dot">.</span></span>
@@ -535,5 +534,8 @@ function App() {
 }
 
 createRoot(document.getElementById("root")).render(
-  <React.StrictMode><App /></React.StrictMode>
+  <React.StrictMode>
+    <App />
+    <Analytics />
+  </React.StrictMode>
 );
