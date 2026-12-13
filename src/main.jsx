@@ -256,6 +256,7 @@ function App() {
   return (
     <div className="site-shell">
       <header className="site-header">
+      <Analytics />
         <a className="brand" href="#home" onClick={closeMenu} aria-label="Ali Fares, home">
           <span className="brand-mark">AF</span>
           <span>Ali Fares<span className="accent-dot">.</span></span>
